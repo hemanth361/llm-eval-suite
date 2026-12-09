@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Real model to evaluate (costs money; needs the matching repo secret)"
+        type: choice
+        options: [claude, gemini]
+        default: claude
+
+permissions:
+  contents: read
+
+jobs:
+  offline-evals:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev,claude]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+      - name: Eval report (stub model)
+        run: python -m evalsuite --model stub --out reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report-py${{ matrix.python }}
+          path: reports/
+
+  real-model-evals:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[claude]"
+      - name: Eval report (${{ inputs.model }})
+        run: python -m evalsuite --model ${{ inputs.model }} --out reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report-${{ inputs.model }}
+          path: reports/

@@ -1,0 +1,35 @@
+[project]
+name = "llm-eval-suite"
+version = "0.1.0"
+description = "Pytest regression evals for a RAG chatbot: relevance, groundedness, prompt injection, latency and cost gates."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pyyaml>=6.0",
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.18"]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE", "RUF100"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["evalsuite"]
+
+[tool.setuptools.package-data]
+evalsuite = ["data/*.jsonl"]

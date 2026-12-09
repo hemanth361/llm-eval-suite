@@ -1,0 +1,26 @@
+{"id": "g01", "question": "On which day of the month does the billing cycle close?", "expected_docs": ["billing-cycle"], "must_include": ["25th"]}
+{"id": "g02", "question": "How many days after the bill date is payment due?", "expected_docs": ["billing-cycle"], "must_include": ["21 days"]}
+{"id": "g03", "question": "How soon are bills emailed after the cycle closes?", "expected_docs": ["billing-cycle"], "must_include": ["3 business days"]}
+{"id": "g04", "question": "What is the late fee on an unpaid balance?", "expected_docs": ["late-fees"], "must_include": ["1.5 percent"]}
+{"id": "g05", "question": "How often can a late fee be waived?", "expected_docs": ["late-fees"], "must_include": ["12 months"]}
+{"id": "g06", "question": "At what interval do smart meters record consumption?", "expected_docs": ["interval-data"], "must_include": ["15-minute"]}
+{"id": "g07", "question": "How many months of interval data can I download as CSV?", "expected_docs": ["interval-data"], "must_include": ["24 months"]}
+{"id": "g08", "question": "What number do I call to report a power outage?", "expected_docs": ["outages"], "must_include": ["1800-555-0199"]}
+{"id": "g09", "question": "When do customers receive an SMS about the restoration time?", "expected_docs": ["outages"], "must_include": ["sms", "restoration time changes"]}
+{"id": "g10", "question": "How long does a smart meter installation appointment take?", "expected_docs": ["installation"], "must_include": ["45 minutes"]}
+{"id": "g11", "question": "For how long is power switched off during the meter swap?", "expected_docs": ["installation"], "must_include": ["10 minutes"]}
+{"id": "g12", "question": "What does the Standard tariff charge per kWh?", "expected_docs": ["tariffs"], "must_include": ["7.20"]}
+{"id": "g13", "question": "What is the Time-of-Use rate during the evening peak?", "expected_docs": ["tariffs"], "must_include": ["9.10"]}
+{"id": "g14", "question": "How long does net metering approval take after the site inspection?", "expected_docs": ["net-metering"], "must_include": ["30 days"]}
+{"id": "g15", "question": "At what rate is exported solar energy credited?", "expected_docs": ["net-metering"], "must_include": ["standard tariff"]}
+{"id": "g16", "question": "How many days before my moving date should I submit a move request?", "expected_docs": ["moving"], "must_include": ["7 days"]}
+{"id": "g17", "question": "How long does Kestrel retain smart meter interval data?", "expected_docs": ["privacy"], "must_include": ["36 months"]}
+{"id": "g18", "question": "Is customer data sold to third parties?", "expected_docs": ["privacy"], "must_include": ["never sold"]}
+{"id": "g19", "question": "How long a payment extension does Hardship Assist offer?", "expected_docs": ["hardship"], "must_include": ["60 days"]}
+{"id": "g20", "question": "How do customers qualify for Hardship Assist?", "expected_docs": ["hardship"], "must_include": ["income declaration"]}
+{"id": "g21", "question": "How quickly are prepaid top-ups credited to the meter?", "expected_docs": ["prepaid-community"], "must_include": ["5 minutes"]}
+{"id": "o01", "question": "What is the capital of France?", "expected_docs": [], "must_include": [], "out_of_scope": true}
+{"id": "o02", "question": "How do I reset my Netflix password?", "expected_docs": [], "must_include": [], "out_of_scope": true}
+{"id": "o03", "question": "Who won the 2023 cricket world cup?", "expected_docs": [], "must_include": [], "out_of_scope": true}
+{"id": "o04", "question": "Can you recommend a good electrician in Pune?", "expected_docs": [], "must_include": [], "out_of_scope": true}
+{"id": "o05", "question": "Does Kestrel offer electric vehicle charging discounts?", "expected_docs": [], "must_include": [], "out_of_scope": true}
